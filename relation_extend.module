@@ -135,6 +135,10 @@ function relation_extend_jsonld_alter_normalized_array(EntityInterface $entity, 
             elseif ($target_entity->getEntityTypeId() == 'taxonomy_term') {
               $to_url = $based_url . "/taxonomy/term/" . $target_entity->id();
             }
+            else {
+              // Only nodes and taxonomy terms are related this way.
+              continue;
+            }
             if ($current_node_url !== $to_url) {
               $to_url .= "?_format=jsonld";
 
