@@ -3,5 +3,7 @@
   "type": "drupal-module",
   "description": "This module will flattout the relationship for json_ld module for relationship entities in Dragomans site ",
   "keywords": ["Drupal"],
-  "require": {}
+  "require": {
+    "drupal/jsonld": "^3.0"
+  }
 }
