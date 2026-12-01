@@ -118,7 +118,8 @@ function relation_extend_jsonld_alter_normalized_array(EntityInterface $entity, 
       ) {
         if (strpos($field_name, "_from_") !== FALSE) {
           // Only proceed if the field_from point to the current node.
-          if ($entity->id() != $rel_node->get($field_name)->referencedEntities()[0]->id()) {
+          $from_entities = $rel_node->get($field_name)->referencedEntities();
+          if (empty($from_entities) || $entity->id() != $from_entities[0]->id()) {
             break;
           }
         }
